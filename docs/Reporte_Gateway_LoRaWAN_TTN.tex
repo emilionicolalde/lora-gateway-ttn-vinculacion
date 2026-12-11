@@ -5,6 +5,8 @@
 \usepackage[margin=2.3cm]{geometry}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
+\usepackage{subcaption}
+\graphicspath{{Imgs/recortes/}}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{xcolor}
@@ -159,6 +161,15 @@ El archivo final generado e inyectado en la microSD presenta la siguiente estruc
  "forward_crc_valid":true,"forward_crc_error":false,"forward_crc_disabled":false,"sync_word":34}
 \end{lstlisting}
 
+Tras el reinicio con la nueva configuración, la pantalla LCD del gateway (Figura~\ref{fig:gw_config}) confirma la lectura correcta del archivo desde la tarjeta SD: radio inicializada en 915~MHz, dirección IP obtenida por DHCP (\texttt{192.168.1.57}), servidor TTN \texttt{54.219.100.33} en estado \texttt{ONLINE} por los puertos 1700 y el identificador \texttt{4A3FFFE355319} (EUI \texttt{0004A3FFFE355319} sin ceros iniciales).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{gateway_pantalla_config.jpg}
+\caption{Pantalla de estado del Gateway Microchip DV164140-2 con la configuración final desplegada.}
+\label{fig:gw_config}
+\end{figure}
+
 \section{Resultados Experimentales y Verificación de Tráfico}
 
 \subsection{Descubrimiento Espectral: Sub-Banda 1 vs. Sub-Banda 2}
@@ -193,6 +204,15 @@ El archivo de registro confirmó no solo la recepción ascendente (\textit{Uplin
     \item \textbf{Tráfico Descendente (\texttt{gs.down.send}):} TTN envió acuses de recibo (ACKs) hacia el gateway en frecuencias de bajada de 500~kHz (923.9~MHz, 924.5~MHz, 925.7~MHz y 926.3~MHz), siendo retransmitidos por el gateway hacia el nodo sensor con una potencia programada de $+28.15$~dBm.
 \end{itemize}
 
+La pantalla de estadísticas del gateway (Figura~\ref{fig:gw_stats}) muestra el mismo comportamiento: 11 paquetes recibidos con \texttt{CRC\_OK} al 100\,\%, 11 paquetes reenviados al servidor, 22 \texttt{PULL\_DATA} con 95\,\% de acuses y 2 paquetes RF transmitidos en sentido descendente sin errores de transmisión.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{gateway_pantalla_estadisticas.jpg}
+\caption{Pantalla de estadísticas de tráfico ascendente y descendente del Gateway Microchip.}
+\label{fig:gw_stats}
+\end{figure}
+
 \section{Validación de Interoperabilidad Multi-Nodo: Heltec WiFi LoRa 32 V3}
 
 Para verificar el cumplimiento del \textbf{Objetivo 1} (compatibilidad con cualquier módulo LoRaWAN externo al ecosistema Microchip), se integró un nodo \textbf{Heltec WiFi LoRa 32 V3} (revisión \texttt{HTIT-WB32LAF}), equipado con microcontrolador \textbf{ESP32-S3FN8} y transceptor \textbf{Semtech SX1262} en la banda de 915~MHz.
@@ -208,7 +228,7 @@ Con el fin de preservar la autonomía de la batería LiPo en despliegues de camp
 \end{itemize}
 
 \subsection{Resultados en Vivo en The Things Network y Activación de ADR}
-Tras registrar el nodo en TTN (\textit{Application} \texttt{pruebas-vinculacion}, \texttt{DevEUI: ACA704FFFE092F5C}, LoRaWAN 1.0.4, OTAA), el dispositivo completó el proceso de autenticación (\texttt{js.join.accept} y \texttt{as.up.join.forward}) y transmitió paquetes de prueba consecutivos hacia el Gateway Microchip. La Tabla~\ref{tab:heltec} resume la telemetría capturada en el clúster \texttt{nam1}:
+Tras registrar el nodo en TTN (\textit{Application} \texttt{pruebas-vinculacion}, \texttt{DevEUI: ACA704FFFE092F5C}, LoRaWAN 1.0.4, OTAA), el dispositivo completó el proceso de autenticación (\texttt{js.join.accept} y \texttt{as.up.join.forward}) y transmitió paquetes de prueba consecutivos hacia el Gateway Microchip. La Figura~\ref{fig:heltec} muestra la pantalla OLED del nodo en cada etapa: el proceso de \textit{join} OTAA en la Sub-Banda 1, la conexión establecida con transmisiones exitosas y la rutina de apagado por botón \texttt{PRG}. La Tabla~\ref{tab:heltec} resume la telemetría capturada en el clúster \texttt{nam1}:
 
 \begin{table}[h]
 \centering
@@ -227,6 +247,29 @@ Tras registrar el nodo en TTN (\textit{Application} \texttt{pruebas-vinculacion}
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{heltec_join_OTAA.jpg}
+    \caption{Join OTAA en US915 Sub-Banda 1.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{heltec_TTN_conectado.jpg}
+    \caption{Nodo conectado a TTN (TX \#5 OK).}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{heltec_apagado_PRG.jpg}
+    \caption{Apagado con botón PRG.}
+\end{subfigure}
+\caption{Nodo Heltec WiFi LoRa 32 V3 durante las pruebas con el Gateway Microchip.}
+\label{fig:heltec}
+\end{figure}
 
 \noindent \textbf{Validación de ADR:} Entre el paquete \texttt{f\_cnt=0} y \texttt{f\_cnt=1}, el servidor de red TTN envió un comando MAC descendente a través del Gateway Microchip ordenando reducir el factor de dispersión de \textbf{SF10 a SF7}, confirmando la operación bidireccional completa y sin pérdidas entre hardware de distintos fabricantes.
 
