@@ -192,7 +192,7 @@ Tras el reinicio con la nueva configuración, la pantalla LCD del gateway (Figur
 \section{Resultados Experimentales y Verificación de Tráfico}
 
 \subsection{Descubrimiento Espectral: Sub-Banda 1 vs. Sub-Banda 2}
-En redes TTN de la región US915, el plan de frecuencias predeterminado utiliza la Sub-banda 2 (canales 8 al 15: 903.9 a 905.3~MHz). Inicialmente, al forzar al nodo RN2903 a emitir únicamente en la Sub-banda 2, el gateway no registraba paquetes.
+En redes TTN de la región US915, el plan de frecuencias predeterminado utiliza la Sub-banda 2 (canales 8 al 15: 903.9 a 905.3~MHz). El nodo RN2903 se configuró mediante comandos de texto a través de su interfaz serie USB (CDC ACM), con el Sync Word público (\texttt{0x34}) que también utiliza el gateway. Inicialmente, al forzar al nodo a emitir únicamente en la Sub-banda 2, el gateway no registraba paquetes.
 
 Al liberar la totalidad de canales en el nodo sensor, el concentrador SX1301 comenzó a capturar tráfico en tiempo real. La inspección del archivo JSON de telemetría (\texttt{live\_data}) permitió determinar con precisión matemática los canales físicos activos en el hardware:
 
@@ -240,7 +240,28 @@ Con el fin de preservar la autonomía de la batería LiPo en despliegues de camp
 \end{itemize}
 
 \subsection{Resultados en Vivo en The Things Network y Activación de ADR}
-\begin{figure}[!b]
+
+Tras registrar el nodo en TTN (\textit{Application} \texttt{pruebas-\allowbreak vinculacion}, LoRaWAN 1.0.4, OTAA, \texttt{DevEUI:} \texttt{ACA704FFFE092F5C}), el dispositivo completó el proceso de autenticación (\texttt{js.join.\allowbreak accept} y \texttt{as.up.\allowbreak join.\allowbreak forward}) y transmitió paquetes de prueba consecutivos hacia el Gateway Microchip. La Figura~\ref{fig:heltec} muestra la pantalla OLED del nodo en cada etapa: el proceso de \textit{join} OTAA en la Sub-Banda 1, la conexión establecida con transmisiones exitosas y la rutina de apagado por botón \texttt{PRG}. La Tabla~\ref{tab:heltec} resume la telemetría capturada en el clúster \texttt{nam1}:
+
+\begin{table}[h]
+\centering
+\small
+\caption{Telemetría Real del Nodo Heltec V3 (HTIT-WB32LAF) Capturada vía Gateway Microchip}
+\label{tab:heltec}
+\vspace{0.2cm}
+\begin{tabular}{cccccc}
+\toprule
+\textbf{\texttt{f\_cnt}} & \textbf{Payload (Hex)} & \textbf{Frec. (MHz)} & \textbf{Data Rate} & \textbf{RSSI (dBm)} & \textbf{SNR (dB)} \\
+\midrule
+0 & \texttt{00 00 00 01} & 903.3 (Ch 5) & SF10 & $-31$ & $+13.3$ \\
+1 & \texttt{00 00 00 02} & 903.1 (Ch 4) & SF7 (ADR) & $-29$ & $+9.3$ \\
+2 & \texttt{00 00 00 03} & 903.7 (Ch 7) & SF7 (ADR) & $-30$ & $+9.3$ \\
+3 & \texttt{00 00 00 04} & 902.9 (Ch 3) & SF7 (ADR) & $-30$ & $+9.8$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
 \centering
 \begin{subfigure}[t]{0.23\textwidth}
     \centering
@@ -262,26 +283,6 @@ Con el fin de preservar la autonomía de la batería LiPo en despliegues de camp
 \caption{Nodo Heltec WiFi LoRa 32 V3 durante las pruebas con el Gateway Microchip.}
 \label{fig:heltec}
 \end{figure}
-
-Tras registrar el nodo en TTN (\textit{Application} \texttt{pruebas-\allowbreak vinculacion}, LoRaWAN 1.0.4, OTAA, \texttt{DevEUI:} \texttt{ACA704FFFE092F5C}), el dispositivo completó el proceso de autenticación (\texttt{js.join.\allowbreak accept} y \texttt{as.up.\allowbreak join.\allowbreak forward}) y transmitió paquetes de prueba consecutivos hacia el Gateway Microchip. La Figura~\ref{fig:heltec} muestra la pantalla OLED del nodo en cada etapa: el proceso de \textit{join} OTAA en la Sub-Banda 1, la conexión establecida con transmisiones exitosas y la rutina de apagado por botón \texttt{PRG}. La Tabla~\ref{tab:heltec} resume la telemetría capturada en el clúster \texttt{nam1}:
-
-\begin{table}[h]
-\centering
-\small
-\caption{Telemetría Real del Nodo Heltec V3 (HTIT-WB32LAF) Capturada vía Gateway Microchip}
-\label{tab:heltec}
-\vspace{0.2cm}
-\begin{tabular}{cccccc}
-\toprule
-\textbf{\texttt{f\_cnt}} & \textbf{Payload (Hex)} & \textbf{Frec. (MHz)} & \textbf{Data Rate} & \textbf{RSSI (dBm)} & \textbf{SNR (dB)} \\
-\midrule
-0 & \texttt{00 00 00 01} & 903.3 (Ch 5) & SF10 & $-31$ & $+13.3$ \\
-1 & \texttt{00 00 00 02} & 903.1 (Ch 4) & SF7 (ADR) & $-29$ & $+9.3$ \\
-2 & \texttt{00 00 00 03} & 903.7 (Ch 7) & SF7 (ADR) & $-30$ & $+9.3$ \\
-3 & \texttt{00 00 00 04} & 902.9 (Ch 3) & SF7 (ADR) & $-30$ & $+9.8$ \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \noindent \textbf{Validación de ADR:} Entre el paquete \texttt{f\_cnt=0} y \texttt{f\_cnt=1}, el servidor de red TTN envió un comando MAC descendente a través del Gateway Microchip ordenando reducir el factor de dispersión de \textbf{SF10 a SF7}, confirmando la operación bidireccional completa y sin pérdidas entre hardware de distintos fabricantes.
 
@@ -309,24 +310,28 @@ Para fines de acreditación académica y sustentación formal del proyecto de vi
 \multicolumn{4}{r}{\textit{Continúa en la página siguiente}}\\
 \endfoot
 \textbf{Fase 1: Diagnóstico} & 
-Inspección de hardware (PIC32MZ, SX1301). Desmontaje y análisis de la imagen del sistema de archivos en microSD. Determinación de particiones y verificación de no-volatilidad del firmware. & 
-Reporte de arquitectura de almacenamiento; confirmación de firmware interno y aislamiento de \texttt{config.json}. & 8 h \\
+Inspección de hardware (PIC32MZ, SX1301). Montaje e inspección del sistema de archivos FAT32 de la microSD y respaldo de su contenido. Verificación de que el firmware reside en la flash interna del microcontrolador. & 
+Reporte de arquitectura de almacenamiento; confirmación de firmware interno y aislamiento de \texttt{config.json}. & 6 h \\
 \addlinespace
 \textbf{Fase 2: Pila de Red} & 
-Ingeniería inversa de directivas de configuración. Detección y corrección del error tipográfico en \texttt{"dchp"}. Adaptación y prueba de tablas de ruteo estático / DHCP en red local. & 
-Asignación exitosa de direccionamiento IP automático por router local; validación de salida hacia la WAN. & 10 h \\
+Ingeniería inversa de directivas de configuración. Detección y corrección del error tipográfico en \texttt{"dchp"}. Adaptación y prueba de direccionamiento estático / DHCP en red local. & 
+Asignación exitosa de direccionamiento IP automático por router local; validación de salida hacia la WAN. & 8 h \\
 \addlinespace
 \textbf{Fase 3: Cloud TTN} & 
 Resolución de colisión global EUI-64 mediante ingeniería de identificador unívoco. Resolución DNS de clústeres regionales. Apertura e interconexión por socket Semtech UDP puerto 1700. & 
-Gateway registrado y visualizado como \textit{Connected} en The Things Stack (v3) Community Edition. & 10 h \\
+Gateway registrado y visualizado como \textit{Connected} en The Things Stack (v3) Community Edition. & 8 h \\
 \addlinespace
 \textbf{Fase 4: Caracterización RF} & 
-Conexión con nodo sensor RN2903 mediante CDC ACM serial. Ajuste de Sync Word público (\texttt{0x34}). Búsqueda experimental y confirmación de la Sub-banda 1 (902.3--903.7~MHz). & 
-Captura de tramas RF reales en tiempo real; ajuste de máscaras de canales en el nodo y en el servidor. & 12 h \\
+Conexión con nodo sensor RN2903 mediante su interfaz serie USB (CDC ACM). Verificación del Sync Word público (\texttt{0x34}). Búsqueda experimental y confirmación de la Sub-banda 1 (902.3--903.7~MHz). & 
+Captura de tramas RF reales en tiempo real; ajuste de máscaras de canales en el nodo. & 10 h \\
 \addlinespace
-\textbf{Fase 5: Verificación} & 
-Extracción y auditoría de archivos de telemetría JSON (\textit{Live Data}). Validación de enlaces bidireccionales (\textit{Uplink/Downlink}). Redacción de manual y reporte técnico. & 
-Log de paquetes decodificados con SNR/RSSI óptimos; reporte final en formato \LaTeX\ para vinculación. & 8 h \\
+\textbf{Fase 5: Nodo Heltec V3} & 
+Respaldo de 8~MB de flash con \texttt{esptool}. Desarrollo de firmware en PlatformIO con RadioLib (SX1262, US915 FSB 1, OTAA). Rutina de apagado con botón PRG y \textit{Deep Sleep}. Registro del nodo en TTN. & 
+Nodo de terceros con \textit{join} OTAA exitoso, uplinks recibidos vía Gateway Microchip y ajuste ADR de SF10 a SF7. & 10 h \\
+\addlinespace
+\textbf{Fase 6: Verificación} & 
+Extracción y auditoría de archivos de telemetría JSON (\textit{Live Data}). Validación de enlaces bidireccionales (\textit{Uplink/Downlink}). Redacción del reporte técnico y del README del repositorio. & 
+Log de paquetes decodificados con SNR/RSSI óptimos; reporte final en formato \LaTeX\ para vinculación. & 6 h \\
 \midrule
 \multicolumn{3}{r}{\textbf{Total de Carga Horaria Técnica Aplicada:}} & \textbf{48 h} \\
 \end{xltabular}
