@@ -1,0 +1,1227 @@
+[
+  {
+    "name": "gs.down.send",
+    "time": "2026-11-24T21:17:24.330030653Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/ttn.lorawan.v3.DownlinkMessage",
+      "raw_payload": "YLwpDCatBgADAAIAcQMAAP8BCAUG43vVuw==",
+      "scheduled": {
+        "data_rate": {
+          "lora": {
+            "bandwidth": 500000,
+            "spreading_factor": 10,
+            "coding_rate": "4/5"
+          }
+        },
+        "frequency": "923900000",
+        "timestamp": 622969820,
+        "downlink": {
+          "tx_power": 28.15,
+          "invert_polarization": true
+        },
+        "concentrator_timestamp": "622969820000"
+      },
+      "correlation_ids": [
+        "gs:uplink:01M87PQAHZ9QAKDQ0HDWHQXCYV",
+        "ns:downlink:01M87PQAZ9QH7MM6857E8SMJYM",
+        "ns:transmission:01M87PQAZ9PTKNK566PPEW9DWY"
+      ]
+    },
+    "correlation_ids": [
+      "gs:uplink:01M87PQAHZ9QAKDQ0HDWHQXCYV",
+      "ns:downlink:01M87PQAZ9QH7MM6857E8SMJYM",
+      "ns:transmission:01M87PQAZ9PTKNK566PPEW9DWY"
+    ],
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_TRAFFIC_READ"
+      ]
+    },
+    "unique_id": "01M87PQAZA2MKFVMK5Q7JVGDBP"
+  },
+  {
+    "name": "gs.up.receive",
+    "time": "2026-11-24T21:17:23.903613797Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/ttn.lorawan.v3.GatewayUplinkMessage",
+      "message": {
+        "raw_payload": "gLwpDCYAdAAsjtMion0WPlc2r+nC",
+        "payload": {
+          "m_hdr": {
+            "m_type": "CONFIRMED_UP"
+          },
+          "mic": "Nq/pwg==",
+          "mac_payload": {
+            "f_hdr": {
+              "dev_addr": "260C29BC",
+              "f_ctrl": {},
+              "f_cnt": 116
+            },
+            "f_port": 44,
+            "frm_payload": "jtMion0WPlc="
+          }
+        },
+        "settings": {
+          "data_rate": {
+            "lora": {
+              "bandwidth": 125000,
+              "spreading_factor": 10,
+              "coding_rate": "4/5"
+            }
+          },
+          "frequency": "902500000",
+          "timestamp": 621969820
+        },
+        "rx_metadata": [
+          {
+            "gateway_ids": {
+              "gateway_id": "microchip-lora-gw-900",
+              "eui": "0004A3FFFE355319"
+            },
+            "timestamp": 621969820,
+            "rssi": -87,
+            "channel_rssi": -87,
+            "snr": -10,
+            "uplink_token": "CiMKIQoVbWljcm9jaGlwLWxvcmEtZ3ctOTAwEggABKP//jVTGRCcg8qoAhoMCOP9l9gGEOqh3a0DIOCSqYKNEg==",
+            "channel_index": 1,
+            "received_at": "2026-11-24T21:17:23.901206250Z"
+          }
+        ],
+        "received_at": "2026-11-24T21:17:23.901206250Z",
+        "correlation_ids": [
+          "gs:uplink:01M87PQAHZ9QAKDQ0HDWHQXCYV"
+        ],
+        "crc_status": true
+      },
+      "band_id": "US_902_928"
+    },
+    "correlation_ids": [
+      "gs:uplink:01M87PQAHZ9QAKDQ0HDWHQXCYV"
+    ],
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_TRAFFIC_READ"
+      ]
+    },
+    "unique_id": "01M87PQAHZCTNN0VACGQ441WW3"
+  },
+  {
+    "name": "gs.down.send",
+    "time": "2026-11-24T21:17:19.909419177Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/ttn.lorawan.v3.DownlinkMessage",
+      "raw_payload": "YLwpDCatBQADAAIAcQMAAP8BCAUGxDJytg==",
+      "scheduled": {
+        "data_rate": {
+          "lora": {
+            "bandwidth": 500000,
+            "spreading_factor": 10,
+            "coding_rate": "4/5"
+          }
+        },
+        "frequency": "924500000",
+        "timestamp": 618535044,
+        "downlink": {
+          "tx_power": 28.15,
+          "invert_polarization": true
+        },
+        "concentrator_timestamp": "618535044000"
+      },
+      "correlation_ids": [
+        "gs:uplink:01M87PQ68BFPG5BMDSG0S5TZME",
+        "ns:downlink:01M87PQ6N4PKKWYTNNZ32TFPNK",
+        "ns:transmission:01M87PQ6N44WN2488YREMMAGRM"
+      ]
+    },
+    "correlation_ids": [
+      "gs:uplink:01M87PQ68BFPG5BMDSG0S5TZME",
+      "ns:downlink:01M87PQ6N4PKKWYTNNZ32TFPNK",
+      "ns:transmission:01M87PQ6N44WN2488YREMMAGRM"
+    ],
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_TRAFFIC_READ"
+      ]
+    },
+    "unique_id": "01M87PQ6N5Q1F5Z6TQDKFBZ5E4"
+  },
+  {
+    "name": "gs.up.receive",
+    "time": "2026-11-24T21:17:19.499146688Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/ttn.lorawan.v3.GatewayUplinkMessage",
+      "message": {
+        "raw_payload": "gLwpDCYAdAAsjtMion0WPlc2r+nC",
+        "payload": {
+          "m_hdr": {
+            "m_type": "CONFIRMED_UP"
+          },
+          "mic": "Nq/pwg==",
+          "mac_payload": {
+            "f_hdr": {
+              "dev_addr": "260C29BC",
+              "f_ctrl": {},
+              "f_cnt": 116
+            },
+            "f_port": 44,
+            "frm_payload": "jtMion0WPlc="
+          }
+        },
+        "settings": {
+          "data_rate": {
+            "lora": {
+              "bandwidth": 125000,
+              "spreading_factor": 10,
+              "coding_rate": "4/5"
+            }
+          },
+          "frequency": "902700000",
+          "timestamp": 617535044
+        },
+        "rx_metadata": [
+          {
+            "gateway_ids": {
+              "gateway_id": "microchip-lora-gw-900",
+              "eui": "0004A3FFFE355319"
+            },
+            "timestamp": 617535044,
+            "rssi": -81,
+            "channel_rssi": -81,
+            "snr": -4,
+            "uplink_token": "CiMKIQoVbWljcm9jaGlwLWxvcmEtZ3ctOTAwEggABKP//jVTGRDErLumAhoMCN/9l9gGENWj+uwBIKDz07/8EQ==",
+            "channel_index": 2,
+            "received_at": "2026-11-24T21:17:19.496931285Z"
+          }
+        ],
+        "received_at": "2026-11-24T21:17:19.496931285Z",
+        "correlation_ids": [
+          "gs:uplink:01M87PQ68BFPG5BMDSG0S5TZME"
+        ],
+        "crc_status": true
+      },
+      "band_id": "US_902_928"
+    },
+    "correlation_ids": [
+      "gs:uplink:01M87PQ68BFPG5BMDSG0S5TZME"
+    ],
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_TRAFFIC_READ"
+      ]
+    },
+    "unique_id": "01M87PQ68B5EEYGJ991M2Z4PQK"
+  },
+  {
+    "name": "gs.down.send",
+    "time": "2026-11-24T21:17:15.454129728Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/ttn.lorawan.v3.DownlinkMessage",
+      "raw_payload": "YLwpDCatBAADEAIAcQMQAP8BCAUGJZE/kA==",
+      "scheduled": {
+        "data_rate": {
+          "lora": {
+            "bandwidth": 500000,
+            "spreading_factor": 9,
+            "coding_rate": "4/5"
+          }
+        },
+        "frequency": "926300000",
+        "timestamp": 614101524,
+        "downlink": {
+          "tx_power": 28.15,
+          "invert_polarization": true
+        },
+        "concentrator_timestamp": "614101524000"
+      },
+      "correlation_ids": [
+        "gs:uplink:01M87PQ1X5N3RQWYR8JDYTTPZT",
+        "ns:downlink:01M87PQ29XJZNFW13A9TDC6895",
+        "ns:transmission:01M87PQ29XJ3G7VN95W4S6JYC4"
+      ]
+    },
+    "correlation_ids": [
+      "gs:uplink:01M87PQ1X5N3RQWYR8JDYTTPZT",
+      "ns:downlink:01M87PQ29XJZNFW13A9TDC6895",
+      "ns:transmission:01M87PQ29XJ3G7VN95W4S6JYC4"
+    ],
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_TRAFFIC_READ"
+      ]
+    },
+    "unique_id": "01M87PQ29YDW681A07E4AJ11JJ"
+  },
+  {
+    "name": "gs.up.receive",
+    "time": "2026-11-24T21:17:15.045092455Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/ttn.lorawan.v3.GatewayUplinkMessage",
+      "message": {
+        "raw_payload": "gLwpDCYAdAAsjtMion0WPlc2r+nC",
+        "payload": {
+          "m_hdr": {
+            "m_type": "CONFIRMED_UP"
+          },
+          "mic": "Nq/pwg==",
+          "mac_payload": {
+            "f_hdr": {
+              "dev_addr": "260C29BC",
+              "f_ctrl": {},
+              "f_cnt": 116
+            },
+            "f_port": 44,
+            "frm_payload": "jtMion0WPlc="
+          }
+        },
+        "settings": {
+          "data_rate": {
+            "lora": {
+              "bandwidth": 125000,
+              "spreading_factor": 9,
+              "coding_rate": "4/5"
+            }
+          },
+          "frequency": "903300000",
+          "timestamp": 613101524
+        },
+        "rx_metadata": [
+          {
+            "gateway_ids": {
+              "gateway_id": "microchip-lora-gw-900",
+              "eui": "0004A3FFFE355319"
+            },
+            "timestamp": 613101524,
+            "rssi": -84,
+            "channel_rssi": -84,
+            "snr": -1.8,
+            "uplink_token": "CiMKIQoVbWljcm9jaGlwLWxvcmEtZ3ctOTAwEggABKP//jVTGRDU36ykAhoLCNv9l9gGEMahsxQgoKjL/esR",
+            "channel_index": 5,
+            "received_at": "2026-11-24T21:17:15.042782918Z"
+          }
+        ],
+        "received_at": "2026-11-24T21:17:15.042782918Z",
+        "correlation_ids": [
+          "gs:uplink:01M87PQ1X5N3RQWYR8JDYTTPZT"
+        ],
+        "crc_status": true
+      },
+      "band_id": "US_902_928"
+    },
+    "correlation_ids": [
+      "gs:uplink:01M87PQ1X5N3RQWYR8JDYTTPZT"
+    ],
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_TRAFFIC_READ"
+      ]
+    },
+    "unique_id": "01M87PQ1X57YNWJFW8FWFHTT79"
+  },
+  {
+    "name": "gs.down.send",
+    "time": "2026-11-24T21:17:11.200147870Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/ttn.lorawan.v3.DownlinkMessage",
+      "raw_payload": "YLwpDCatAwADEAIAcQMQAP8BCAUGqrGbWg==",
+      "scheduled": {
+        "data_rate": {
+          "lora": {
+            "bandwidth": 500000,
+            "spreading_factor": 9,
+            "coding_rate": "4/5"
+          }
+        },
+        "frequency": "924500000",
+        "timestamp": 609855548,
+        "downlink": {
+          "tx_power": 28.15,
+          "invert_polarization": true
+        },
+        "concentrator_timestamp": "609855548000"
+      },
+      "correlation_ids": [
+        "gs:uplink:01M87PPXR7TDP8MA1TSSAW57FD",
+        "ns:downlink:01M87PPY4ZPQNEWYCA1A0NT68K",
+        "ns:transmission:01M87PPY4Z5M9F65J8DKS94GYZ"
+      ]
+    },
+    "correlation_ids": [
+      "gs:uplink:01M87PPXR7TDP8MA1TSSAW57FD",
+      "ns:downlink:01M87PPY4ZPQNEWYCA1A0NT68K",
+      "ns:transmission:01M87PPY4Z5M9F65J8DKS94GYZ"
+    ],
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_TRAFFIC_READ"
+      ]
+    },
+    "unique_id": "01M87PPY50027MPFGYTJB2CCA7"
+  },
+  {
+    "name": "gs.up.receive",
+    "time": "2026-11-24T21:17:10.791643418Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/ttn.lorawan.v3.GatewayUplinkMessage",
+      "message": {
+        "raw_payload": "gLwpDCYAdAAsjtMion0WPlc2r+nC",
+        "payload": {
+          "m_hdr": {
+            "m_type": "CONFIRMED_UP"
+          },
+          "mic": "Nq/pwg==",
+          "mac_payload": {
+            "f_hdr": {
+              "dev_addr": "260C29BC",
+              "f_ctrl": {},
+              "f_cnt": 116
+            },
+            "f_port": 44,
+            "frm_payload": "jtMion0WPlc="
+          }
+        },
+        "settings": {
+          "data_rate": {
+            "lora": {
+              "bandwidth": 125000,
+              "spreading_factor": 9,
+              "coding_rate": "4/5"
+            }
+          },
+          "frequency": "902700000",
+          "timestamp": 608855548
+        },
+        "rx_metadata": [
+          {
+            "gateway_ids": {
+              "gateway_id": "microchip-lora-gw-900",
+              "eui": "0004A3FFFE355319"
+            },
+            "timestamp": 608855548,
+            "rssi": -76,
+            "channel_rssi": -76,
+            "snr": 1.3,
+            "uplink_token": "CiMKIQoVbWljcm9jaGlwLWxvcmEtZ3ctOTAwEggABKP//jVTGRD8y6miAhoMCNb9l9gGEMH5nfgCIODA+ZTcEQ==",
+            "channel_index": 2,
+            "received_at": "2026-11-24T21:17:10.789019841Z"
+          }
+        ],
+        "received_at": "2026-11-24T21:17:10.789019841Z",
+        "correlation_ids": [
+          "gs:uplink:01M87PPXR7TDP8MA1TSSAW57FD"
+        ],
+        "crc_status": true
+      },
+      "band_id": "US_902_928"
+    },
+    "correlation_ids": [
+      "gs:uplink:01M87PPXR7TDP8MA1TSSAW57FD"
+    ],
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_TRAFFIC_READ"
+      ]
+    },
+    "unique_id": "01M87PPXR7KJMW8M5YHQ759V0M"
+  },
+  {
+    "name": "gs.down.send",
+    "time": "2026-11-24T21:17:02.792517189Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/ttn.lorawan.v3.DownlinkMessage",
+      "raw_payload": "YLwpDCatAgADIAIAcQMgAP8BCAUGQ5eqBg==",
+      "scheduled": {
+        "data_rate": {
+          "lora": {
+            "bandwidth": 500000,
+            "spreading_factor": 8,
+            "coding_rate": "4/5"
+          }
+        },
+        "frequency": "925700000",
+        "timestamp": 601449420,
+        "downlink": {
+          "tx_power": 28.15,
+          "invert_polarization": true
+        },
+        "concentrator_timestamp": "601449420000"
+      },
+      "correlation_ids": [
+        "gs:uplink:01M87PPNHGM2VHE64D0EWQDKQ3",
+        "ns:downlink:01M87PPNY70PH1FQSHTS1J9W7Q",
+        "ns:transmission:01M87PPNY7TMS2WZ784HEC79QS"
+      ]
+    },
+    "correlation_ids": [
+      "gs:uplink:01M87PPNHGM2VHE64D0EWQDKQ3",
+      "ns:downlink:01M87PPNY70PH1FQSHTS1J9W7Q",
+      "ns:transmission:01M87PPNY7TMS2WZ784HEC79QS"
+    ],
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_TRAFFIC_READ"
+      ]
+    },
+    "unique_id": "01M87PPNY8RE1V9KABFRXC3ANB"
+  },
+  {
+    "name": "gs.up.receive",
+    "time": "2026-11-24T21:17:02.384955789Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/ttn.lorawan.v3.GatewayUplinkMessage",
+      "message": {
+        "raw_payload": "gLwpDCYAdAAsjtMion0WPlc2r+nC",
+        "payload": {
+          "m_hdr": {
+            "m_type": "CONFIRMED_UP"
+          },
+          "mic": "Nq/pwg==",
+          "mac_payload": {
+            "f_hdr": {
+              "dev_addr": "260C29BC",
+              "f_ctrl": {},
+              "f_cnt": 116
+            },
+            "f_port": 44,
+            "frm_payload": "jtMion0WPlc="
+          }
+        },
+        "settings": {
+          "data_rate": {
+            "lora": {
+              "bandwidth": 125000,
+              "spreading_factor": 8,
+              "coding_rate": "4/5"
+            }
+          },
+          "frequency": "903100000",
+          "timestamp": 600449420
+        },
+        "rx_metadata": [
+          {
+            "gateway_ids": {
+              "gateway_id": "microchip-lora-gw-900",
+              "eui": "0004A3FFFE355319"
+            },
+            "timestamp": 600449420,
+            "rssi": -83,
+            "channel_rssi": -83,
+            "snr": 3.5,
+            "uplink_token": "CiMKIQoVbWljcm9jaGlwLWxvcmEtZ3ctOTAwEggABKP//jVTGRCMw6ieAhoMCM79l9gGEPT0prYBIOCVzOy8EQ==",
+            "channel_index": 4,
+            "received_at": "2026-11-24T21:17:02.382319220Z"
+          }
+        ],
+        "received_at": "2026-11-24T21:17:02.382319220Z",
+        "correlation_ids": [
+          "gs:uplink:01M87PPNHGM2VHE64D0EWQDKQ3"
+        ],
+        "crc_status": true
+      },
+      "band_id": "US_902_928"
+    },
+    "correlation_ids": [
+      "gs:uplink:01M87PPNHGM2VHE64D0EWQDKQ3"
+    ],
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_TRAFFIC_READ"
+      ]
+    },
+    "unique_id": "01M87PPNHGGYHX05AN1ZVMGR0S"
+  },
+  {
+    "time": "2026-11-24T21:15:27.740Z",
+    "name": "synthetic.status.filter_enabled",
+    "isError": false,
+    "isSynthetic": true,
+    "unique_id": "synthetic.1795554927740",
+    "data": {
+      "id": "default",
+      "filter": [
+        "gs.gateway.connect",
+        "gs.gateway.disconnect",
+        "gs.up.receive",
+        "gs.down.send",
+        "gs.down.schedule.fail",
+        "gs.down.tx.fail",
+        "gs.status.receive",
+        "gcs.managed.*",
+        "gateway.*"
+      ],
+      "filterRegExp": [
+        "/^gs\\.gateway\\.connect$/",
+        "/^gs\\.gateway\\.disconnect$/",
+        "/^gs\\.up\\.receive$/",
+        "/^gs\\.down\\.send$/",
+        "/^gs\\.down\\.schedule\\.fail$/",
+        "/^gs\\.down\\.tx\\.fail$/",
+        "/^gs\\.status\\.receive$/",
+        "/^gcs\\.managed\\..*$/",
+        "/^gateway\\..*$/"
+      ]
+    }
+  },
+  {
+    "name": "gs.gateway.connection.stats",
+    "time": "2026-11-24T21:15:13.077072642Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/ttn.lorawan.v3.GatewayConnectionStats",
+      "connected_at": "2026-11-24T20:45:10.156384733Z",
+      "protocol": "udp",
+      "last_uplink_received_at": "2026-11-24T21:15:03.624262025Z",
+      "uplink_count": "3",
+      "gateway_remote_address": {
+        "ip": "157.100.105.19"
+      }
+    },
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_LINK",
+        "RIGHT_GATEWAY_STATUS_READ"
+      ]
+    },
+    "unique_id": "01M87PKASNP0VE9BHF5K9JNZV9"
+  },
+  {
+    "name": "gs.up.forward",
+    "time": "2026-11-24T21:15:03.633833717Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/google.protobuf.Value",
+      "value": "cluster"
+    },
+    "correlation_ids": [
+      "gs:uplink:01M87PK1JA90GQFGJ1BBQQCWSX"
+    ],
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_TRAFFIC_READ"
+      ]
+    },
+    "unique_id": "01M87PK1JHGJSXVK6RCVV2RDAJ"
+  },
+  {
+    "name": "gs.up.forward",
+    "time": "2026-11-24T21:15:03.628356901Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/google.protobuf.Value",
+      "value": "packetbroker"
+    },
+    "correlation_ids": [
+      "gs:uplink:01M87PK1JA90GQFGJ1BBQQCWSX"
+    ],
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_TRAFFIC_READ"
+      ]
+    },
+    "unique_id": "01M87PK1JC7J1YEKVXC6E673GV"
+  },
+  {
+    "name": "gs.up.receive",
+    "time": "2026-11-24T21:15:03.626817105Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/ttn.lorawan.v3.GatewayUplinkMessage",
+      "message": {
+        "raw_payload": "gLwpDCYAcQBNiqFwWqIkUBpldXim",
+        "payload": {
+          "m_hdr": {
+            "m_type": "CONFIRMED_UP"
+          },
+          "mic": "ZXV4pg==",
+          "mac_payload": {
+            "f_hdr": {
+              "dev_addr": "260C29BC",
+              "f_ctrl": {},
+              "f_cnt": 113
+            },
+            "f_port": 77,
+            "frm_payload": "iqFwWqIkUBo="
+          }
+        },
+        "settings": {
+          "data_rate": {
+            "lora": {
+              "bandwidth": 125000,
+              "spreading_factor": 10,
+              "coding_rate": "4/5"
+            }
+          },
+          "frequency": "902700000",
+          "timestamp": 481662596
+        },
+        "rx_metadata": [
+          {
+            "gateway_ids": {
+              "gateway_id": "microchip-lora-gw-900",
+              "eui": "0004A3FFFE355319"
+            },
+            "timestamp": 481662596,
+            "rssi": -101,
+            "channel_rssi": -101,
+            "snr": -0.5,
+            "uplink_token": "CiMKIQoVbWljcm9jaGlwLWxvcmEtZ3ctOTAwEggABKP//jVTGRCErdblARoMCNf8l9gGEIn31akCIKDnz6qCDg==",
+            "channel_index": 2,
+            "received_at": "2026-11-24T21:15:03.624262025Z"
+          }
+        ],
+        "received_at": "2026-11-24T21:15:03.624262025Z",
+        "correlation_ids": [
+          "gs:uplink:01M87PK1JA90GQFGJ1BBQQCWSX"
+        ],
+        "crc_status": true
+      },
+      "band_id": "US_902_928"
+    },
+    "correlation_ids": [
+      "gs:uplink:01M87PK1JA90GQFGJ1BBQQCWSX"
+    ],
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_TRAFFIC_READ"
+      ]
+    },
+    "unique_id": "01M87PK1JACNHNTGDKEX4ZE4FQ"
+  },
+  {
+    "name": "gs.up.forward",
+    "time": "2026-11-24T21:14:59.176728293Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/google.protobuf.Value",
+      "value": "cluster"
+    },
+    "correlation_ids": [
+      "gs:uplink:01M87PJX74N70MY5EQW9DTQ6YC"
+    ],
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_TRAFFIC_READ"
+      ]
+    },
+    "unique_id": "01M87PJX78X9VVRK506VMN8VS8"
+  },
+  {
+    "name": "gs.up.forward",
+    "time": "2026-11-24T21:14:59.174280067Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/google.protobuf.Value",
+      "value": "packetbroker"
+    },
+    "correlation_ids": [
+      "gs:uplink:01M87PJX74N70MY5EQW9DTQ6YC"
+    ],
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_TRAFFIC_READ"
+      ]
+    },
+    "unique_id": "01M87PJX76PXJYHG7MHMW2EW0P"
+  },
+  {
+    "name": "gs.up.receive",
+    "time": "2026-11-24T21:14:59.172796131Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/ttn.lorawan.v3.GatewayUplinkMessage",
+      "message": {
+        "raw_payload": "gLwpDCYAcQBNiqFwWqIkUBpldXim",
+        "payload": {
+          "m_hdr": {
+            "m_type": "CONFIRMED_UP"
+          },
+          "mic": "ZXV4pg==",
+          "mac_payload": {
+            "f_hdr": {
+              "dev_addr": "260C29BC",
+              "f_ctrl": {},
+              "f_cnt": 113
+            },
+            "f_port": 77,
+            "frm_payload": "iqFwWqIkUBo="
+          }
+        },
+        "settings": {
+          "data_rate": {
+            "lora": {
+              "bandwidth": 125000,
+              "spreading_factor": 10,
+              "coding_rate": "4/5"
+            }
+          },
+          "frequency": "902900000",
+          "timestamp": 477226676
+        },
+        "rx_metadata": [
+          {
+            "gateway_ids": {
+              "gateway_id": "microchip-lora-gw-900",
+              "eui": "0004A3FFFE355319"
+            },
+            "timestamp": 477226676,
+            "rssi": -101,
+            "channel_rssi": -101,
+            "snr": -1.8,
+            "uplink_token": "CiMKIQoVbWljcm9jaGlwLWxvcmEtZ3ctOTAwEggABKP//jVTGRC0zcfjARoLCNP8l9gGEM/DlVEgoN605/EN",
+            "channel_index": 3,
+            "received_at": "2026-11-24T21:14:59.170222031Z"
+          }
+        ],
+        "received_at": "2026-11-24T21:14:59.170222031Z",
+        "correlation_ids": [
+          "gs:uplink:01M87PJX74N70MY5EQW9DTQ6YC"
+        ],
+        "crc_status": true
+      },
+      "band_id": "US_902_928"
+    },
+    "correlation_ids": [
+      "gs:uplink:01M87PJX74N70MY5EQW9DTQ6YC"
+    ],
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_TRAFFIC_READ"
+      ]
+    },
+    "unique_id": "01M87PJX74P0931Q5XE9JMSA0N"
+  },
+  {
+    "name": "gs.up.forward",
+    "time": "2026-11-24T21:14:45.873512982Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/google.protobuf.Value",
+      "value": "cluster"
+    },
+    "correlation_ids": [
+      "gs:uplink:01M87PJG7CD750TYBTAHM17E4Z"
+    ],
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_TRAFFIC_READ"
+      ]
+    },
+    "unique_id": "01M87PJG7HRVHXP2CGQ6CGZZG7"
+  },
+  {
+    "name": "gs.up.forward",
+    "time": "2026-11-24T21:14:45.869750418Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/google.protobuf.Value",
+      "value": "packetbroker"
+    },
+    "correlation_ids": [
+      "gs:uplink:01M87PJG7CD750TYBTAHM17E4Z"
+    ],
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_TRAFFIC_READ"
+      ]
+    },
+    "unique_id": "01M87PJG7DS5HBCQXHR3WHJ7YA"
+  },
+  {
+    "name": "gs.up.receive",
+    "time": "2026-11-24T21:14:45.868716234Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/ttn.lorawan.v3.GatewayUplinkMessage",
+      "message": {
+        "raw_payload": "gLwpDCYAcQBNiqFwWqIkUBpldXim",
+        "payload": {
+          "m_hdr": {
+            "m_type": "CONFIRMED_UP"
+          },
+          "mic": "ZXV4pg==",
+          "mac_payload": {
+            "f_hdr": {
+              "dev_addr": "260C29BC",
+              "f_ctrl": {},
+              "f_cnt": 113
+            },
+            "f_port": 77,
+            "frm_payload": "iqFwWqIkUBo="
+          }
+        },
+        "settings": {
+          "data_rate": {
+            "lora": {
+              "bandwidth": 125000,
+              "spreading_factor": 9,
+              "coding_rate": "4/5"
+            }
+          },
+          "frequency": "902900000",
+          "timestamp": 463927988
+        },
+        "rx_metadata": [
+          {
+            "gateway_ids": {
+              "gateway_id": "microchip-lora-gw-900",
+              "eui": "0004A3FFFE355319"
+            },
+            "timestamp": 463927988,
+            "rssi": -105,
+            "channel_rssi": -105,
+            "snr": -4.3,
+            "uplink_token": "CiMKIQoVbWljcm9jaGlwLWxvcmEtZ3ctOTAwEggABKP//jVTGRC09ZvdARoMCMX8l9gGEI+zip0DIKCejaLADQ==",
+            "channel_index": 3,
+            "received_at": "2026-11-24T21:14:45.866294159Z"
+          }
+        ],
+        "received_at": "2026-11-24T21:14:45.866294159Z",
+        "correlation_ids": [
+          "gs:uplink:01M87PJG7CD750TYBTAHM17E4Z"
+        ],
+        "crc_status": true
+      },
+      "band_id": "US_902_928"
+    },
+    "correlation_ids": [
+      "gs:uplink:01M87PJG7CD750TYBTAHM17E4Z"
+    ],
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_TRAFFIC_READ"
+      ]
+    },
+    "unique_id": "01M87PJG7CECRK861P9BMYD9XW"
+  },
+  {
+    "name": "gs.gateway.connection.stats",
+    "time": "2026-11-24T21:14:45.868683221Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/ttn.lorawan.v3.GatewayConnectionStats",
+      "connected_at": "2026-11-24T20:45:10.156384733Z",
+      "protocol": "udp",
+      "last_uplink_received_at": "2026-11-24T21:14:45.866294159Z",
+      "uplink_count": "1",
+      "gateway_remote_address": {
+        "ip": "157.100.105.19"
+      }
+    },
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_LINK",
+        "RIGHT_GATEWAY_STATUS_READ"
+      ]
+    },
+    "unique_id": "01M87PJG7CSJV7PHTM58YV61A9"
+  },
+  {
+    "name": "gs.gateway.connection.stats",
+    "time": "2026-11-24T21:14:10.175457074Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/ttn.lorawan.v3.GatewayConnectionStats",
+      "connected_at": "2026-11-24T20:45:10.156384733Z",
+      "protocol": "udp",
+      "gateway_remote_address": {
+        "ip": "157.100.105.19"
+      }
+    },
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_LINK",
+        "RIGHT_GATEWAY_STATUS_READ"
+      ]
+    },
+    "unique_id": "01M87PHDBZGNCJH13K56Z5JBFQ"
+  },
+  {
+    "name": "gs.gateway.connection.stats",
+    "time": "2026-11-24T21:13:10.174813870Z",
+    "identifiers": [
+      {
+        "gateway_ids": {
+          "gateway_id": "microchip-lora-gw-900",
+          "eui": "0004A3FFFE355319"
+        }
+      }
+    ],
+    "data": {
+      "@type": "type.googleapis.com/ttn.lorawan.v3.GatewayConnectionStats",
+      "connected_at": "2026-11-24T20:45:10.156384733Z",
+      "protocol": "udp",
+      "gateway_remote_address": {
+        "ip": "157.100.105.19"
+      }
+    },
+    "origin": "ip-10-101-14-174.us-west-1.compute.internal",
+    "context": {
+      "tenant-id": "CgN0dG4="
+    },
+    "visibility": {
+      "rights": [
+        "RIGHT_GATEWAY_LINK",
+        "RIGHT_GATEWAY_STATUS_READ"
+      ]
+    },
+    "unique_id": "01M87PFJRY8AE7PN3XV9JG87B8"
+  },
+  {
+    "time": "2026-11-24T21:13:05.174Z",
+    "name": "synthetic.status.cleared",
+    "isError": false,
+    "isSynthetic": true,
+    "unique_id": "synthetic.1795554785174"
+  }
+]

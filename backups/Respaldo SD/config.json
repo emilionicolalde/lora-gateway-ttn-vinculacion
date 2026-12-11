@@ -1,0 +1,19 @@
+# Config file for Microchip LoRa Gateway
+# All comments starts with # and will be ignored
+# Config string should be a SINGLE-LINE json string
+# The following fields can be configured:
+#   gateway_id: 16 Bytes	 /* gateway uuid */
+#   gw_if_mode:{"dchp"|"static"} /* gateway eth interface mode */
+#   gw_if_ip_addr: 4 Bytes	 /* LoRa gateway board Ip address, needef if gw_if_mode=="static", ignored otherwise */
+#   gw_if_gateway: 4 Bytes	 /* Network gateway (router) Ip address, needef if gw_if_mode=="static", ignored otherwise */
+#   gw_if_netmask: 4 Bytes	 /* Network subnet mask, needef if gw_if_mode=="static", ignored otherwise */
+#   server_ip:  4  Bytes	 /* server ip address */
+#   server_up_port: 0-65535	 /* server port for up link communication */
+#   server_down_port: 0-65535	 /* server port for down link communication */
+#   keepalive_interval: 0-65535	 /* keep alive interval, pull request send to server every keepalive_interval seconds */
+#   stat_interval:0-65535	 /* statistics interval, LoRa statistics update, in seconds */
+#   forward_crc_valid:{true|false}	 /* flag indicating if crc valid packet will be forwarded */
+#   forward_crc_error:{true|false}	 /* flag indicating if crc failed packet will be forwarded */
+#   forward_crc_disabled:{true|false}	 /* flag indicating if crc check should be disabled */
+#   sync_word: 1 Byte	 /* LoRa network Sync Word, 0x12:Private, 0x34:Public */
+{"gateway_id":"5478674798667795","gw_if_mode":"static","gw_if_ip_addr":"10.21.162.99","gw_if_gateway":"10.21.162.1","gw_if_netmask":"255.255.254.0","server_ip":"10.0.2.86","server_up_port":1700,"server_down_port":1700,"keepalive_interval":10,"stat_interval":30,"forward_crc_valid":true,"forward_crc_error":true,"forward_crc_disabled":false,"sync_word":34,}

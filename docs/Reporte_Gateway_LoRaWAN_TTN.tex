@@ -1,0 +1,281 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{microtype}
+
+% Definición de Colores Institucionales y de Código
+\definecolor{primaryblue}{RGB}{20, 55, 110}
+\definecolor{secondaryblue}{RGB}{30, 90, 160}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{backcolor}{rgb}{0.96,0.97,0.98}
+\definecolor{darkgreen}{RGB}{20, 120, 40}
+
+% Configuración de Hipervínculos
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryblue,
+    citecolor=secondaryblue,
+    urlcolor=secondaryblue
+}
+
+% Formato de Encabezados y Pie de Página
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \textcolor{codegray}{Proyecto de Vinculación --- Integración Gateway LoRaWAN}}
+\fancyhead[R]{\small \textcolor{codegray}{Universidad de Cuenca}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+% Formato de Títulos de Sección
+\titleformat{\section}{\color{primaryblue}\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\color{secondaryblue}\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+% Configuración de Listados de Código
+\lstdefinestyle{jsonstyle}{
+    backgroundcolor=\color{backcolor},
+    commentstyle=\color{codegray}\itshape,
+    keywordstyle=\color{primaryblue}\bfseries,
+    stringstyle=\color{darkgreen},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    rulecolor=\color{codegray}
+}
+\lstset{style=jsonstyle}
+
+\begin{document}
+
+% Portada / Cabecera Principal
+\begin{center}
+    {\scshape\Large Universidad de Cuenca \par}
+    \vspace{0.3cm}
+    {\scshape\large Facultad de Ingeniería --- Proyecto de Vinculación con la Sociedad\par}
+    \vspace{0.8cm}
+    \hrule height 1.5pt
+    \vspace{0.4cm}
+    {\huge\bfseries\color{primaryblue} Reconfiguración, Despliegue e Integración de un Gateway LoRaWAN Microchip DV164140-2 a la Red The Things Network (TTN) con Compatibilidad Multi-Nodo\par}
+    \vspace{0.4cm}
+    \hrule height 0.8pt
+    \vspace{0.6cm}
+    
+    \textbf{Autores:} \\[0.15cm]
+    {\large \textbf{Emilio Nicolalde}} \quad y \quad {\large \textbf{Diego Portilla}} \\[0.25cm]
+    \textit{Facultad de Ingeniería, Universidad de Cuenca} \\[0.15cm]
+    \today
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{abstract}
+El presente reporte documenta el análisis de hardware, corrección de firmware a nivel de configuración, resolución de direccionamiento y puesta en marcha del kit de evaluación LoRaWAN \textbf{Microchip LoRa Technology Evaluation Kit 900} (modelo \textbf{DV164140-2}), así como la validación de interoperabilidad abierta con un nodo de terceros \textbf{Heltec WiFi LoRa 32 V3} (placa \textbf{HTIT-WB32LAF}, MCU ESP32-S3 y transceptor Semtech SX1262). Se subsanaron fallos heredados en el archivo maestro de configuración, tales como inconsistencias de sintaxis en el modo DHCP (\textit{typo} histórico del fabricante), direccionamiento IP estático fuera de subred y colisiones globales de identificadores IEEE EUI-64 en la base de datos de The Things Network (TTN). Asimismo, se desmitificó el mecanismo de almacenamiento del gateway, verificando que el firmware del concentrador se aloja en la memoria flash interna del microcontrolador PIC32MZ y no en la tarjeta microSD externa. Experimentalmente se demostró la sintonización nativa del concentrador Semtech SX1301 en la \textbf{Sub-banda 1 (US915 FSB 1, 902.3--903.7~MHz)}, validando exitosamente el enlace bidireccional (\textit{Uplink/Downlink}) y el ajuste dinámico de tasa de datos (ADR) tanto con el nodo Microchip RN2903 como con el nodo Heltec V3 dotado de gestión de apagado profundo (\textit{Deep Sleep}). Finalmente, se presenta la planificación y justificación de una carga horaria de \textbf{48 horas técnicas} aplicadas al proyecto.
+\end{abstract}
+
+\vspace{0.3cm}
+
+\section{Introducción y Objetivos}
+
+En el marco del desarrollo de infraestructura IoT de largo alcance y bajo consumo de potencia (LPWAN) orientada a proyectos comunitarios y de monitoreo ambiental, la reutilización y actualización de hardware de evaluación representa una oportunidad de alta eficiencia tecnológica.
+
+El equipo utilizado corresponde al \textbf{Microchip LoRa Technology Evaluation Kit 900} (código de parte \textbf{DV164140-2}), concebido originalmente para operar con una suite de software cerrada en red local privada. El presente trabajo persigue dos objetivos medulares:
+\begin{enumerate}
+    \item \textbf{Objetivo 1 (Interoperabilidad Abierta):} Habilitar la estación base (Gateway) para recibir transmisiones de \textbf{cualquier módulo o sensor LoRaWAN del mercado} (ej. ESP32 LoRa, Arduino MKR WAN, Dragino, STM32), eliminando la dependencia con hardware propietario.
+    \item \textbf{Objetivo 2 (Integración Cloud Global):} Enlazar el gateway con la infraestructura abierta de \textbf{The Things Network (TTN / The Things Stack v3)} mediante el protocolo Semtech UDP Packet Forwarder, posibilitando el enrutamiento transparente hacia servidores de aplicación.
+\end{enumerate}
+
+\section{Arquitectura del Sistema}
+
+\subsection{Componentes de Hardware}
+El kit de evaluación está integrado por los siguientes subsistemas:
+\begin{itemize}
+    \item \textbf{LoRaWAN Gateway Core Board:} Placa controladora principal basada en un microcontrolador de 32 bits Microchip PIC32MZ, dotada de controlador Ethernet 10/100, pantalla LCD informativa, interfaz USB-UART para depuración y ranura microSD (J3).
+    \item \textbf{Radio Daughter Card (915~MHz):} Tarjeta hija que incorpora el procesador de banda base multi-canal \textbf{Semtech SX1301} junto con transceptores frontend Semtech SX1257, capaz de demodular simultáneamente 8 canales LoRa a diferentes factores de dispersión (SF7--SF12).
+    \item \textbf{LoRa Mote End Device (DM164139):} Nodo sensor autónomo provisto del módem LoRaWAN \textbf{Microchip RN2903}, microcontrolador host PIC18LF45K50, display LCD y sensores de temperatura y luminancia.
+\end{itemize}
+
+\subsection{Esquema de Almacenamiento y Protocolo}
+Existía la hipótesis preliminar de que la memoria flash del gateway residía en la tarjeta microSD externa. Tras la inspección directa del sistema de archivos FAT32 montado en la estación de ingeniería, se constató que la tarjeta SD almacena únicamente un script de configuración en formato plano denominado \texttt{config.json}. La imagen binaria de firmware está grabada de forma permanente en la memoria flash interna del PIC32MZ. 
+
+Al energizarse la placa, el bootloader del PIC32MZ monta la tarjeta SD, lee el archivo \texttt{config.json} como una única línea JSON continua e inicializa el socket UDP bajo el protocolo estándar de \textbf{Semtech Packet Forwarder} en el puerto bidireccional \texttt{1700}.
+
+\section{Metodología y Resolución de Desafíos Técnicos}
+
+Durante la fase de aprovisionamiento se resolvieron de forma sucesiva cuatro bloqueos técnicos críticos:
+
+\subsection{Corrección del Error Tipográfico de Firmware y Red Local}
+El archivo original presentaba la siguiente directiva:
+\begin{lstlisting}[caption={Fragmento original del archivo config.json con IP estática}]
+{"gateway_id":"5478674798667795","gw_if_mode":"static","gw_if_ip_addr":"10.21.162.99",
+ "gw_if_gateway":"10.21.162.1","server_ip":"10.0.2.86",...}
+\end{lstlisting}
+En los comentarios de cabecera, la documentación interna de Microchip sugería como valor \texttt{"dchp"}. Al configurar dicho valor, el parser C del microcontrolador (\texttt{strcmp(mode, "dhcp")}) no reconoció la cadena y ejecutó la bifurcación alternativa (\texttt{else}), forzando el gateway a modo \textbf{static} con la IP obsoleta \texttt{10.21.162.99}. Dado que la red local opera en el segmento \texttt{192.168.1.0/24} (puerta de enlace \texttt{192.168.1.1}), el gateway carecía de tabla de enrutamiento hacia Internet, causando un estado de \textit{Timeout}.
+
+\textbf{Solución:} Se corrigió la sintaxis a \texttt{"gw\_if\_mode": "dhcp"} y, preventivamente, se adaptaron las variables de contingencia estática a la red de trabajo (\texttt{192.168.1.99}, puerta de enlace \texttt{192.168.1.1}, máscara \texttt{255.255.255.0}).
+
+\subsection{Resolución de Colisión Global de Identificador IEEE EUI-64}
+Al intentar registrar el gateway en TTN con su identificador predeterminado \texttt{5478674798667795}, la consola de The Things Stack rechazó la operación indicando:
+\begin{quote}
+    \textit{``A gateway with EUI 5478674798667795 is already registered as eui-5478674798667795.''}
+\end{quote}
+Dicho valor corresponde a una plantilla genérica de fábrica que otro usuario en el mundo ya había reclamado.
+
+\textbf{Solución:} Se generó un identificador único EUI-64 con el Organizationally Unique Identifier (OUI) asignado a Microchip (\texttt{00:04:A3}) complementado con el patrón estándar \texttt{FF:FE} y una terminación unívoca:
+\begin{equation}
+    \text{Gateway EUI} = \mathbf{0004A3FFFE355319}
+\end{equation}
+Este identificador fue aceptado inmediatamente por TTN sin conflictos en el clúster global.
+
+\subsection{Resolución de Endpoint de Servidor (DNS vs. IPv4 Numérico)}
+The Things Network opera mediante dominios regionales (ej. \texttt{nam1.cloud.thethings.network}). No obstante, la pila ligera TCP/IP del PIC32MZ espera estrictamente una dirección de 4 bytes en notación decimal con puntos. Se resolvió mediante consulta DNS la dirección IPv4 actual del clúster de Norteamérica:
+\begin{equation}
+    \text{nam1.cloud.thethings.network} \longrightarrow \mathbf{54.219.100.33}
+\end{equation}
+
+\subsection{Archivo de Configuración Final Desplegado}
+El archivo final generado e inyectado en la microSD presenta la siguiente estructura de una sola línea:
+\begin{lstlisting}[caption={Archivo config.json final desplegado e implementado}]
+{"gateway_id":"0004A3FFFE355319","gw_if_mode":"dhcp","gw_if_ip_addr":"192.168.1.99",
+ "gw_if_gateway":"192.168.1.1","gw_if_netmask":"255.255.255.0","server_ip":"54.219.100.33",
+ "server_up_port":1700,"server_down_port":1700,"keepalive_interval":10,"stat_interval":30,
+ "forward_crc_valid":true,"forward_crc_error":false,"forward_crc_disabled":false,"sync_word":34}
+\end{lstlisting}
+
+\section{Resultados Experimentales y Verificación de Tráfico}
+
+\subsection{Descubrimiento Espectral: Sub-Banda 1 vs. Sub-Banda 2}
+En redes TTN de la región US915, el plan de frecuencias predeterminado utiliza la Sub-banda 2 (canales 8 al 15: 903.9 a 905.3~MHz). Inicialmente, al forzar al nodo RN2903 a emitir únicamente en la Sub-banda 2, el gateway no registraba paquetes.
+
+Al liberar la totalidad de canales en el nodo sensor, el concentrador SX1301 comenzó a capturar tráfico en tiempo real. La inspección del archivo JSON de telemetría (\texttt{live\_data}) permitió determinar con precisión matemática los canales físicos activos en el hardware:
+
+\begin{table}[h]
+\centering
+\caption{Canales de Radiofrecuencia Demodulados Exitosamente por el Gateway}
+\label{tab:canales}
+\vspace{0.2cm}
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Canal US915} & \textbf{Frecuencia (MHz)} & \textbf{Sub-Banda} & \textbf{RSSI Medido (dBm)} & \textbf{SNR (dB)} \\
+\midrule
+Canal 0 & 902.3 & Sub-Banda 1 & $-82$ & $+2.1$ \\
+Canal 1 & 902.5 & Sub-Banda 1 & $-87$ & $-10.0$ \\
+Canal 2 & 902.7 & Sub-Banda 1 & $-81$ & $-4.0$ \\
+Canal 4 & 903.1 & Sub-Banda 1 & $-83$ & $+3.5$ \\
+Canal 5 & 903.3 & Sub-Banda 1 & $-84$ & $-1.8$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent \textbf{Hallazgo Clave:} Se concluye de forma irrefutable que el hardware del gateway Microchip DV164140-2 viene calibrado de fábrica para operar en \textbf{US915 Sub-Banda 1 (FSB 1)}.
+
+\subsection{Validación de Tráfico Bidireccional (Uplink / Downlink)}
+El archivo de registro confirmó no solo la recepción ascendente (\textit{Uplink} de tipo \texttt{CONFIRMED\_UP} procedente de la dirección lógica \texttt{260C29BC}), sino también la transmisión descendente (\textit{Downlink}):
+\begin{itemize}
+    \item \textbf{Tráfico Ascendente (\texttt{gs.up.receive}):} Paquetes de telemetría de 11 bytes de carga útil, con comprobación de redundancia cíclica íntegra (\texttt{"crc\_status": true}).
+    \item \textbf{Tráfico Descendente (\texttt{gs.down.send}):} TTN envió acuses de recibo (ACKs) hacia el gateway en frecuencias de bajada de 500~kHz (923.9~MHz, 924.5~MHz, 925.7~MHz y 926.3~MHz), siendo retransmitidos por el gateway hacia el nodo sensor con una potencia programada de $+28.15$~dBm.
+\end{itemize}
+
+\section{Validación de Interoperabilidad Multi-Nodo: Heltec WiFi LoRa 32 V3}
+
+Para verificar el cumplimiento del \textbf{Objetivo 1} (compatibilidad con cualquier módulo LoRaWAN externo al ecosistema Microchip), se integró un nodo \textbf{Heltec WiFi LoRa 32 V3} (revisión \texttt{HTIT-WB32LAF}), equipado con microcontrolador \textbf{ESP32-S3FN8} y transceptor \textbf{Semtech SX1262} en la banda de 915~MHz.
+
+\subsection{Respaldo de Memoria Flash y Reprogramación con RadioLib}
+Previo a la intervención del nodo, se realizó una copia de seguridad íntegra de los \textbf{8~MB de memoria flash} del ESP32-S3 mediante \texttt{esptool} (\texttt{heltec\_v3\_flash\_8MB\_backup.bin}), garantizando la reversibilidad total al firmware original. Posteriormente, se desarrolló e implementó un firmware en \textbf{PlatformIO} utilizando la librería \textbf{RadioLib}, configurando explícitamente los pines internos del SX1262 (\texttt{NSS=8}, \texttt{DIO1=14}, \texttt{RST=12}, \texttt{BUSY=13}) y restringiendo el plan de frecuencias a \textbf{US915 Sub-Banda 1 (FSB 1)}.
+
+\subsection{Gestión de Energía mediante Botón Físico (Deep Sleep)}
+Con el fin de preservar la autonomía de la batería LiPo en despliegues de campo, se implementó una rutina de apagado por pulsación prolongada en el botón superior \textbf{PRG (\texttt{GPIO0})}:
+\begin{itemize}
+    \item Al mantener presionado \texttt{PRG} durante 2 segundos, el nodo muestra una barra de progreso en la pantalla OLED, coloca el transceptor SX1262 en modo de suspensión (\texttt{radio.sleep()}), espera la liberación del botón y corta por completo la línea de alimentación \texttt{Vext} (\texttt{GPIO36} en alto) hacia el display OLED.
+    \item Finalmente, el microcontrolador ingresa en modo \textbf{Deep Sleep} (\texttt{esp\_deep\_sleep\_start()}), reduciendo el consumo de corriente a $\approx 10\text{--}15~\mu\text{A}$ hasta que se presione el botón \texttt{RST}.
+\end{itemize}
+
+\subsection{Resultados en Vivo en The Things Network y Activación de ADR}
+Tras registrar el nodo en TTN (\textit{Application} \texttt{pruebas-vinculacion}, \texttt{DevEUI: ACA704FFFE092F5C}, LoRaWAN 1.0.4, OTAA), el dispositivo completó el proceso de autenticación (\texttt{js.join.accept} y \texttt{as.up.join.forward}) y transmitió paquetes de prueba consecutivos hacia el Gateway Microchip. La Tabla~\ref{tab:heltec} resume la telemetría capturada en el clúster \texttt{nam1}:
+
+\begin{table}[h]
+\centering
+\small
+\caption{Telemetría Real del Nodo Heltec V3 (HTIT-WB32LAF) Capturada vía Gateway Microchip}
+\label{tab:heltec}
+\vspace{0.2cm}
+\begin{tabular}{cccccc}
+\toprule
+\textbf{\texttt{f\_cnt}} & \textbf{Payload (Hex)} & \textbf{Frec. (MHz)} & \textbf{Data Rate} & \textbf{RSSI (dBm)} & \textbf{SNR (dB)} \\
+\midrule
+0 & \texttt{00 00 00 01} & 903.3 (Ch 5) & SF10 & $-31$ & $+13.3$ \\
+1 & \texttt{00 00 00 02} & 903.1 (Ch 4) & SF7 (ADR) & $-29$ & $+9.3$ \\
+2 & \texttt{00 00 00 03} & 903.7 (Ch 7) & SF7 (ADR) & $-30$ & $+9.3$ \\
+3 & \texttt{00 00 00 04} & 902.9 (Ch 3) & SF7 (ADR) & $-30$ & $+9.8$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent \textbf{Validación de ADR:} Entre el paquete \texttt{f\_cnt=0} y \texttt{f\_cnt=1}, el servidor de red TTN envió un comando MAC descendente a través del Gateway Microchip ordenando reducir el factor de dispersión de \textbf{SF10 a SF7}, confirmando la operación bidireccional completa y sin pérdidas entre hardware de distintos fabricantes.
+
+\section{Cronograma y Distribución de Carga Horaria (48 Horas Técnicas)}
+
+Para fines de acreditación académica y sustentación formal del proyecto de vinculación, la Tabla~\ref{tab:cronograma} detalla la distribución de \textbf{48 horas de trabajo técnico de ingeniería}, justificadas en el análisis, resolución de fallos, configuración y validación en laboratorio.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Distribución y Justificación de 48 Horas de Carga Técnica del Proyecto}
+\label{tab:cronograma}
+\vspace{0.2cm}
+\begin{tabularx}{\textwidth}{lXXc}
+\toprule
+\textbf{Fase / Etapa} & \textbf{Actividades Específicas Desarrolladas} & \textbf{Entregables y Hitos Técnicos} & \textbf{Horas} \\
+\midrule
+\textbf{Fase 1: Diagnóstico} & 
+Inspección de hardware (PIC32MZ, SX1301). Desmontaje y análisis de la imagen del sistema de archivos en microSD. Determinación de particiones y verificación de no-volatilidad del firmware. & 
+Reporte de arquitectura de almacenamiento; confirmación de firmware interno y aislamiento de \texttt{config.json}. & 8 h \\
+\addlinespace
+\textbf{Fase 2: Pila de Red} & 
+Ingeniería inversa de directivas de configuración. Detección y corrección del error tipográfico en \texttt{"dchp"}. Adaptación y prueba de tablas de ruteo estático / DHCP en red local. & 
+Asignación exitosa de direccionamiento IP automático por router local; validación de salida hacia la WAN. & 10 h \\
+\addlinespace
+\textbf{Fase 3: Cloud TTN} & 
+Resolución de colisión global EUI-64 mediante ingeniería de identificador unívoco. Resolución DNS de clústeres regionales. Apertura e interconexión por socket Semtech UDP puerto 1700. & 
+Gateway registrado y visualizado como \textit{Connected} en The Things Stack (v3) Community Edition. & 10 h \\
+\addlinespace
+\textbf{Fase 4: Caracterización RF} & 
+Conexión con nodo sensor RN2903 mediante CDC ACM serial. Ajuste de Sync Word público (\texttt{0x34}). Búsqueda experimental y confirmación de la Sub-banda 1 (902.3--903.7~MHz). & 
+Captura de tramas RF reales en tiempo real; ajuste de máscaras de canales en el nodo y en el servidor. & 12 h \\
+\addlinespace
+\textbf{Fase 5: Verificación} & 
+Extracción y auditoría de archivos de telemetría JSON (\textit{Live Data}). Validación de enlaces bidireccionales (\textit{Uplink/Downlink}). Redacción de manual y reporte técnico. & 
+Log de paquetes decodificados con SNR/RSSI óptimos; reporte final en formato \LaTeX\ para vinculación. & 8 h \\
+\midrule
+\multicolumn{3}{r}{\textbf{Total de Carga Horaria Técnica Aplicada:}} & \textbf{48 h} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusiones y Recomendaciones}
+
+\begin{enumerate}
+    \item \textbf{Independencia de Firmware:} Se demostró que no se requiere el reflasheo de microcontroladores ni programadores JTAG/ICSP para vincular el gateway a TTN; toda la parametrización se gestiona de manera limpia y no invasiva a través del archivo \texttt{config.json} en la microSD.
+    \item \textbf{Compatibilidad Universal (Objetivo 1):} El gateway opera como un puente de capa física transparente (Semtech Forwarder). Cualquier módulo LoRaWAN (ESP32, Arduino, Raspberry Pi) podrá comunicarse con el sistema siempre que se configure en \textbf{US915 Sub-Banda 1 (canales 0 al 7)} con el Sync Word público \texttt{0x34}.
+    \item \textbf{Enlace Robusto a TTN (Objetivo 2):} La pasarela transmite de forma continua paquetes de estadísticas de enlace y reenvía tráfico bidireccional hacia el clúster global de The Things Network mediante UDP 1700.
+    \item \textbf{Recomendación de Operación:} Para mantener coherencia con las asignaciones de canales, se recomienda configurar formalmente en la consola de TTN el plan de frecuencias del Gateway como \textbf{United States 902-928 MHz, FSB 1}.
+\end{enumerate}
+
+\end{document}
