@@ -15,7 +15,12 @@
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 \usepackage{tabularx}
+\usepackage{xltabular}
 \usepackage{microtype}
+\usepackage{float}
+
+% Evitar líneas que se salen del margen por palabras largas en \texttt
+\setlength{\emergencystretch}{2.5em}
 
 % Definición de Colores Institucionales y de Código
 \definecolor{primaryblue}{RGB}{20, 55, 110}
@@ -134,9 +139,11 @@ En los comentarios de cabecera, la documentación interna de Microchip sugería 
 \textbf{Solución:} Se corrigió la sintaxis a \texttt{"gw\_if\_mode": "dhcp"} y, preventivamente, se adaptaron las variables de contingencia estática a la red de trabajo (\texttt{192.168.1.99}, puerta de enlace \texttt{192.168.1.1}, máscara \texttt{255.255.255.0}).
 
 \subsection{Resolución de Colisión Global de Identificador IEEE EUI-64}
+\begin{sloppypar}
 Al intentar registrar el gateway en TTN con su identificador predeterminado \texttt{5478674798667795}, la consola de The Things Stack rechazó la operación indicando:
+\end{sloppypar}
 \begin{quote}
-    \textit{``A gateway with EUI 5478674798667795 is already registered as eui-5478674798667795.''}
+    \begin{sloppypar}\textit{``A gateway with EUI 5478674798667795 is already registered as eui-5478674798667795.''}\end{sloppypar}
 \end{quote}
 Dicho valor corresponde a una plantilla genérica de fábrica que otro usuario en el mundo ya había reclamado.
 
@@ -147,7 +154,7 @@ Dicho valor corresponde a una plantilla genérica de fábrica que otro usuario e
 Este identificador fue aceptado inmediatamente por TTN sin conflictos en el clúster global.
 
 \subsection{Resolución de Endpoint de Servidor (DNS vs. IPv4 Numérico)}
-The Things Network opera mediante dominios regionales (ej. \texttt{nam1.cloud.thethings.network}). No obstante, la pila ligera TCP/IP del PIC32MZ espera estrictamente una dirección de 4 bytes en notación decimal con puntos. Se resolvió mediante consulta DNS la dirección IPv4 actual del clúster de Norteamérica:
+The Things Network opera mediante dominios regionales (ej. \texttt{nam1.\allowbreak cloud.\allowbreak thethings.\allowbreak network}). No obstante, la pila ligera TCP/IP del PIC32MZ espera estrictamente una dirección de 4 bytes en notación decimal con puntos. Se resolvió mediante consulta DNS la dirección IPv4 actual del clúster de Norteamérica:
 \begin{equation}
     \text{nam1.cloud.thethings.network} \longrightarrow \mathbf{54.219.100.33}
 \end{equation}
@@ -163,11 +170,23 @@ El archivo final generado e inyectado en la microSD presenta la siguiente estruc
 
 Tras el reinicio con la nueva configuración, la pantalla LCD del gateway (Figura~\ref{fig:gw_config}) confirma la lectura correcta del archivo desde la tarjeta SD: radio inicializada en 915~MHz, dirección IP obtenida por DHCP (\texttt{192.168.1.57}), servidor TTN \texttt{54.219.100.33} en estado \texttt{ONLINE} por los puertos 1700 y el identificador \texttt{4A3FFFE355319} (EUI \texttt{0004A3FFFE355319} sin ceros iniciales).
 
-\begin{figure}[htbp]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.40\textwidth]{gateway_pantalla_config.jpg}
-\caption{Pantalla de estado del Gateway Microchip DV164140-2 con la configuración final desplegada.}
-\label{fig:gw_config}
+\begin{subfigure}[t]{0.40\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{gateway_pantalla_config.jpg}
+    \caption{Estado y configuración desplegada.}
+    \label{fig:gw_config}
+\end{subfigure}
+\hspace{0.05\textwidth}
+\begin{subfigure}[t]{0.40\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{gateway_pantalla_estadisticas.jpg}
+    \caption{Estadísticas de tráfico ascendente y descendente.}
+    \label{fig:gw_stats}
+\end{subfigure}
+\caption{Pantalla LCD del Gateway Microchip DV164140-2 tras el despliegue de la configuración final.}
+\label{fig:gateway}
 \end{figure}
 
 \section{Resultados Experimentales y Verificación de Tráfico}
@@ -206,13 +225,6 @@ El archivo de registro confirmó no solo la recepción ascendente (\textit{Uplin
 
 La pantalla de estadísticas del gateway (Figura~\ref{fig:gw_stats}) muestra el mismo comportamiento: 11 paquetes recibidos con \texttt{CRC\_OK} al 100\,\%, 11 paquetes reenviados al servidor, 22 \texttt{PULL\_DATA} con 95\,\% de acuses y 2 paquetes RF transmitidos en sentido descendente sin errores de transmisión. El indicador \texttt{PUSH\_DATA ACKed} en 0\,\% no implica pérdida de datos: los contadores de la pantalla corresponden a la ventana de estadísticas vigente (\texttt{stat\_interval} de 30~s) y la fotografía se tomó en un instante distinto al de las capturas de la Tabla~\ref{tab:canales}, entre reinicios de los equipos. La recepción de los paquetes reenviados se verificó directamente en los registros de TTN (\texttt{gs.up.receive}).
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.40\textwidth]{gateway_pantalla_estadisticas.jpg}
-\caption{Pantalla de estadísticas de tráfico ascendente y descendente del Gateway Microchip.}
-\label{fig:gw_stats}
-\end{figure}
-
 \section{Validación de Interoperabilidad Multi-Nodo: Heltec WiFi LoRa 32 V3}
 
 Para verificar el cumplimiento del \textbf{Objetivo 1} (compatibilidad con cualquier módulo LoRaWAN externo al ecosistema Microchip), se integró un nodo \textbf{Heltec WiFi LoRa 32 V3} (revisión \texttt{HTIT-WB32LAF}), equipado con microcontrolador \textbf{ESP32-S3FN8} y transceptor \textbf{Semtech SX1262} en la banda de 915~MHz.
@@ -228,7 +240,30 @@ Con el fin de preservar la autonomía de la batería LiPo en despliegues de camp
 \end{itemize}
 
 \subsection{Resultados en Vivo en The Things Network y Activación de ADR}
-Tras registrar el nodo en TTN (\textit{Application} \texttt{pruebas-vinculacion}, \texttt{DevEUI: ACA704FFFE092F5C}, LoRaWAN 1.0.4, OTAA), el dispositivo completó el proceso de autenticación (\texttt{js.join.accept} y \texttt{as.up.join.forward}) y transmitió paquetes de prueba consecutivos hacia el Gateway Microchip. La Figura~\ref{fig:heltec} muestra la pantalla OLED del nodo en cada etapa: el proceso de \textit{join} OTAA en la Sub-Banda 1, la conexión establecida con transmisiones exitosas y la rutina de apagado por botón \texttt{PRG}. La Tabla~\ref{tab:heltec} resume la telemetría capturada en el clúster \texttt{nam1}:
+\begin{figure}[!b]
+\centering
+\begin{subfigure}[t]{0.23\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{heltec_join_OTAA.jpg}
+    \caption{Join OTAA en US915 Sub-Banda 1.}
+\end{subfigure}
+\hspace{0.04\textwidth}
+\begin{subfigure}[t]{0.23\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{heltec_TTN_conectado.jpg}
+    \caption{Nodo conectado a TTN (TX \#5 OK).}
+\end{subfigure}
+\hspace{0.04\textwidth}
+\begin{subfigure}[t]{0.23\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{heltec_apagado_PRG.jpg}
+    \caption{Apagado con botón PRG.}
+\end{subfigure}
+\caption{Nodo Heltec WiFi LoRa 32 V3 durante las pruebas con el Gateway Microchip.}
+\label{fig:heltec}
+\end{figure}
+
+Tras registrar el nodo en TTN (\textit{Application} \texttt{pruebas-\allowbreak vinculacion}, LoRaWAN 1.0.4, OTAA, \texttt{DevEUI:} \texttt{ACA704FFFE092F5C}), el dispositivo completó el proceso de autenticación (\texttt{js.join.\allowbreak accept} y \texttt{as.up.\allowbreak join.\allowbreak forward}) y transmitió paquetes de prueba consecutivos hacia el Gateway Microchip. La Figura~\ref{fig:heltec} muestra la pantalla OLED del nodo en cada etapa: el proceso de \textit{join} OTAA en la Sub-Banda 1, la conexión establecida con transmisiones exitosas y la rutina de apagado por botón \texttt{PRG}. La Tabla~\ref{tab:heltec} resume la telemetría capturada en el clúster \texttt{nam1}:
 
 \begin{table}[h]
 \centering
@@ -248,45 +283,31 @@ Tras registrar el nodo en TTN (\textit{Application} \texttt{pruebas-vinculacion}
 \end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
-\centering
-\begin{subfigure}[t]{0.31\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{heltec_join_OTAA.jpg}
-    \caption{Join OTAA en US915 Sub-Banda 1.}
-\end{subfigure}
-\hfill
-\begin{subfigure}[t]{0.31\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{heltec_TTN_conectado.jpg}
-    \caption{Nodo conectado a TTN (TX \#5 OK).}
-\end{subfigure}
-\hfill
-\begin{subfigure}[t]{0.31\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{heltec_apagado_PRG.jpg}
-    \caption{Apagado con botón PRG.}
-\end{subfigure}
-\caption{Nodo Heltec WiFi LoRa 32 V3 durante las pruebas con el Gateway Microchip.}
-\label{fig:heltec}
-\end{figure}
-
 \noindent \textbf{Validación de ADR:} Entre el paquete \texttt{f\_cnt=0} y \texttt{f\_cnt=1}, el servidor de red TTN envió un comando MAC descendente a través del Gateway Microchip ordenando reducir el factor de dispersión de \textbf{SF10 a SF7}, confirmando la operación bidireccional completa y sin pérdidas entre hardware de distintos fabricantes.
 
 \section{Cronograma y Distribución de Carga Horaria (48 Horas Técnicas)}
 
 Para fines de acreditación académica y sustentación formal del proyecto de vinculación, la Tabla~\ref{tab:cronograma} detalla la distribución de \textbf{48 horas de trabajo técnico de ingeniería}, justificadas en el análisis, resolución de fallos, configuración y validación en laboratorio.
 
-\begin{table}[htbp]
-\centering
-\small
+{\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\begin{xltabular}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{1.1cm}}
 \caption{Distribución y Justificación de 48 Horas de Carga Técnica del Proyecto}
-\label{tab:cronograma}
-\vspace{0.2cm}
-\begin{tabularx}{\textwidth}{lXXc}
+\label{tab:cronograma}\\
 \toprule
 \textbf{Fase / Etapa} & \textbf{Actividades Específicas Desarrolladas} & \textbf{Entregables y Hitos Técnicos} & \textbf{Horas} \\
 \midrule
+\endfirsthead
+\multicolumn{4}{l}{\textit{Cuadro~\ref{tab:cronograma} (continuación)}}\\
+\toprule
+\textbf{Fase / Etapa} & \textbf{Actividades Específicas Desarrolladas} & \textbf{Entregables y Hitos Técnicos} & \textbf{Horas} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\midrule
+\multicolumn{4}{r}{\textit{Continúa en la página siguiente}}\\
+\endfoot
 \textbf{Fase 1: Diagnóstico} & 
 Inspección de hardware (PIC32MZ, SX1301). Desmontaje y análisis de la imagen del sistema de archivos en microSD. Determinación de particiones y verificación de no-volatilidad del firmware. & 
 Reporte de arquitectura de almacenamiento; confirmación de firmware interno y aislamiento de \texttt{config.json}. & 8 h \\
@@ -308,9 +329,8 @@ Extracción y auditoría de archivos de telemetría JSON (\textit{Live Data}). V
 Log de paquetes decodificados con SNR/RSSI óptimos; reporte final en formato \LaTeX\ para vinculación. & 8 h \\
 \midrule
 \multicolumn{3}{r}{\textbf{Total de Carga Horaria Técnica Aplicada:}} & \textbf{48 h} \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
 \section{Conclusiones y Recomendaciones}
 
