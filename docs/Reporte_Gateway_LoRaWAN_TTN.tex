@@ -165,7 +165,7 @@ Tras el reinicio con la nueva configuración, la pantalla LCD del gateway (Figur
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.48\textwidth]{gateway_pantalla_config.jpg}
+\includegraphics[width=0.40\textwidth]{gateway_pantalla_config.jpg}
 \caption{Pantalla de estado del Gateway Microchip DV164140-2 con la configuración final desplegada.}
 \label{fig:gw_config}
 \end{figure}
@@ -204,11 +204,11 @@ El archivo de registro confirmó no solo la recepción ascendente (\textit{Uplin
     \item \textbf{Tráfico Descendente (\texttt{gs.down.send}):} TTN envió acuses de recibo (ACKs) hacia el gateway en frecuencias de bajada de 500~kHz (923.9~MHz, 924.5~MHz, 925.7~MHz y 926.3~MHz), siendo retransmitidos por el gateway hacia el nodo sensor con una potencia programada de $+28.15$~dBm.
 \end{itemize}
 
-La pantalla de estadísticas del gateway (Figura~\ref{fig:gw_stats}) muestra el mismo comportamiento: 11 paquetes recibidos con \texttt{CRC\_OK} al 100\,\%, 11 paquetes reenviados al servidor, 22 \texttt{PULL\_DATA} con 95\,\% de acuses y 2 paquetes RF transmitidos en sentido descendente sin errores de transmisión.
+La pantalla de estadísticas del gateway (Figura~\ref{fig:gw_stats}) muestra el mismo comportamiento: 11 paquetes recibidos con \texttt{CRC\_OK} al 100\,\%, 11 paquetes reenviados al servidor, 22 \texttt{PULL\_DATA} con 95\,\% de acuses y 2 paquetes RF transmitidos en sentido descendente sin errores de transmisión. El indicador \texttt{PUSH\_DATA ACKed} en 0\,\% no implica pérdida de datos: los contadores de la pantalla corresponden a la ventana de estadísticas vigente (\texttt{stat\_interval} de 30~s) y la fotografía se tomó en un instante distinto al de las capturas de la Tabla~\ref{tab:canales}, entre reinicios de los equipos. La recepción de los paquetes reenviados se verificó directamente en los registros de TTN (\texttt{gs.up.receive}).
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.48\textwidth]{gateway_pantalla_estadisticas.jpg}
+\includegraphics[width=0.40\textwidth]{gateway_pantalla_estadisticas.jpg}
 \caption{Pantalla de estadísticas de tráfico ascendente y descendente del Gateway Microchip.}
 \label{fig:gw_stats}
 \end{figure}
@@ -250,19 +250,19 @@ Tras registrar el nodo en TTN (\textit{Application} \texttt{pruebas-vinculacion}
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[b]{0.31\textwidth}
+\begin{subfigure}[t]{0.31\textwidth}
     \centering
     \includegraphics[width=\textwidth]{heltec_join_OTAA.jpg}
     \caption{Join OTAA en US915 Sub-Banda 1.}
 \end{subfigure}
 \hfill
-\begin{subfigure}[b]{0.31\textwidth}
+\begin{subfigure}[t]{0.31\textwidth}
     \centering
     \includegraphics[width=\textwidth]{heltec_TTN_conectado.jpg}
     \caption{Nodo conectado a TTN (TX \#5 OK).}
 \end{subfigure}
 \hfill
-\begin{subfigure}[b]{0.31\textwidth}
+\begin{subfigure}[t]{0.31\textwidth}
     \centering
     \includegraphics[width=\textwidth]{heltec_apagado_PRG.jpg}
     \caption{Apagado con botón PRG.}
